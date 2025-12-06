@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam 4</title>
+</head>
+
+<body>
+    <button id="courseBtn">Fetch String</button>
+    <p id="courseString"></p>
+    <script>
+        const button = document.getElementById("courseBtn");
+        const courseText = document.getElementById("courseString");
+        button.addEventListener("click", async () => {
+            try {
+                const response = await fetch("/course");
+                const data = await response.json();
+
+                courseText.innerHTML = `<strong>${data}</strong>`;
+            } catch (error) {
+                console.error("Error getting the text", error);
+            }
+        });
+    </script>
+</body>
+
+</html>
